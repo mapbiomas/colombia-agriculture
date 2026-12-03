@@ -208,11 +208,11 @@ var frequencyFilter = function(inputImage){
                       .multiply(100);
 
   // Crear mapa de la clase basado en freq > majorityPercent 
-  var wetlandMap = ee.Image(0).where(frequency.gt(majorityPercent), transversal_id);
-  wetlandMap = wetlandMap.updateMask(wetlandMap.neq(0));
+  var frequencyMap = ee.Image(0).where(frequency.gt(majorityPercent), transversal_id);
+  frequencyMap = frequencyMap.updateMask(frequencyMap.neq(0));
   
   // Aplicar máscara de frecuencia sobre la imagen multibanda
-  var filtered = inputImage.where(wetlandMap, wetlandMap);
+  var filtered = inputImage.where(frequencyMap, frequencyMap);
   
   // Reincorporar años excluidos
   if(years_exclusion && years_exclusion.length > 0) {
@@ -486,11 +486,3 @@ if(param.exportOpcion.exportEstadistica){
 
 
 
-
-// var Titulo = ui.Label('Pastos - ID 15 - Filtro de Frecuencia Ajustado ciclo 2- Región '+regionId, {
-//     stretch: 'horizontal',
-//     textAlign: 'center',
-//     fontWeight: 'bold',
-//     fontSize: '10 px'});
-    
-// Map.add(Titulo);

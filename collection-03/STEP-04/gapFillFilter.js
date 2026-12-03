@@ -10,7 +10,7 @@
  *                nearest valid year.
  * @inputs        - Classification ImageCollection (clasificacion/)
  *                - Region vector (Regiones_agri_2024_c6)
- *                - Mosaic ImageCollections (paths.mosaics_col)
+ *                - Mosaic ImageCollections (mosaics_col)
  * @outputs       - Earth Engine Asset: gap-filled classification image
  *                  saved to clasificacion-ft/
  * ==============================================================================

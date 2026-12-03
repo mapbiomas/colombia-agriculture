@@ -13,7 +13,7 @@
  *                - Mosaic ImageCollections (mosaics-6, col-amazonia-pathrow)
  *                - Exclusion / inclusion polygons (Code Editor imports)
  * @outputs       - Earth Engine Asset: stable pixels image
- *                  saved to AGRICULTURE/STEP1_REGIONS/stable-samples/
+ *                  saved to AGRICULTURA/STEP_02/muestras-estables/
  * ==============================================================================
  */
 
@@ -52,13 +52,13 @@ var param = {
  * -----------------------------------------------------------------------------------------
  */
 
-var basePath = 'projects/ee-mapbiomasdeveloper/assets/';
+var basePath = 'projects/mapbiomas-colombia/assets/';
 
 var assets = {
-  basePath:          basePath + 'LULC/COLLECTION3/CROSS_CUTTING/AGRICULTURE/STEP1_REGIONS/',
-  regions:           basePath + 'PUBLIC_ASSETS/AUXILIARY_DATA/VECTORS/AGRICULTURE/Regiones_agri_2024_c6',
-  regionsRaster:     basePath + 'PUBLIC_ASSETS/AUXILIARY_DATA/RASTERS/AGRICULTURE/col-clasificacion-regiones-5',
-  regionesMosaicos:  basePath + 'PUBLIC_ASSETS/AUXILIARY_DATA/VECTORS/regiones-mosaicos-2024-buffer-250',
+  basePath:          basePath + 'LULC/COLECCION3/TRANSVERSALES/AGRICULTURA/STEP_02/',
+  regions:           basePath + 'DATOS_AUXILIARES/VECTORES/AGRICULTURA/Regiones_agri_2024_c6',
+  regionsRaster:     basePath + 'DATOS_AUXILIARES/RASTERS/AGRICULTURA/col-clasificacion-regiones-5',
+  regionesMosaicos:  'projects/ee-mapbiomasdeveloper/assets/PUBLIC_ASSETS/AUXILIARY_DATA/VECTORS/regiones-mosaicos-2024-buffer-250',
   collection6:       'projects/mapbiomas-public/assets/amazon/lulc/collection6/mapbiomas_collection60_integration_v1',
 };
 
@@ -127,7 +127,7 @@ var stablePixelsExport;
   addLayersToMap(stablePixels, stablePixelsExport, mosaics, assetData);
 
   var imageName = 'ME-' + countryRegion + '-' + version;
-  var assetId = assets.basePath + 'stable-samples/' + imageName;
+  var assetId = assets.basePath + 'muestras-estables/' + imageName;
   var driveFolder = param.driveFolder;
   var vector = region.vector;
 

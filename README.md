@@ -21,7 +21,8 @@ collection-03/
 │   ├── areasPixeles.js                # Area calculation per class
 │   └── getSamples.js                  # Training sample generation
 ├── STEP-03/
-│   └── rf-classification.js           # Random Forest classification
+│   ├── rf-classification.js           # Random Forest classification
+│   └── vis-results.js                 # Classification results visualization
 └── STEP-04/
     ├── joinFilter.js                  # Join filter
     ├── gapFillFilter.js               # Gap fill filter

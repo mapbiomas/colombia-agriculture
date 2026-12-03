@@ -22,7 +22,7 @@
 // 1. PARÁMETROS DE CONFIGURACIÓN
 // ==============================================================================================
 var param = {
-  region: 30201,
+  regionId: 30201,
   country: 'COLOMBIA',
   trees: 75,
   mascara_id_12_13: true, // false
@@ -117,7 +117,7 @@ var duplicateBands = paths_functions.duplicateBands;
 var classifyRFTransversal = paths_functions.classifyRFTransversal;
 
 // Asignación de variables locales desde params
-var regionId = param.region;
+var regionId = param.regionId;
 var regionAsset = _regions;
 var country = param.country;
 var thesGSW = param.GlobalSurfaceWater;

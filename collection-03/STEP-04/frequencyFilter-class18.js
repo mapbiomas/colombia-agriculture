@@ -11,7 +11,7 @@
  *                polygon-based class remapping.
  * @inputs        - Classification ImageCollection (clasificacion/)
  *                - Region vector (Regiones_agri_2024_c6)
- *                - Mosaic ImageCollections (paths.mosaics_col)
+ *                - Mosaic ImageCollections (mosaics_col)
  * @outputs       - Earth Engine Asset: filtered classification image
  *                  saved to clasificacion-ft/
  * ==============================================================================

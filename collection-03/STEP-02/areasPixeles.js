@@ -10,9 +10,9 @@
  *                training sample draw of the next script.
  * @inputs        - Region vector (Regiones_agri_2024_c6)
  *                - Collection 6 integration image
- *                - Step 1 stable pixels (stable-samples/)
+ *                - Step 1 stable pixels (muestras-estables/)
  * @outputs       - Earth Engine Asset: FeatureCollection of class areas
- *                  saved to AGRICULTURE/STEP_02/
+ *                  saved to AGRICULTURA/STEP_02/
  *                - Drive export: class areas table (optional)
  * ==============================================================================
  */
@@ -40,13 +40,13 @@ var param = {
  * -----------------------------------------------------------------------------------------
  */
 
-var basePath = 'projects/ee-mapbiomasdeveloper/assets/';
+var basePath = 'projects/mapbiomas-colombia/assets/';
 
 var assets = {
-  basePath:      basePath + 'LULC/COLLECTION3/CROSS_CUTTING/AGRICULTURE/STEP_02/',
-  regions:       basePath + 'PUBLIC_ASSETS/AUXILIARY_DATA/VECTORS/AGRICULTURE/Regiones_agri_2024_c6',
-  regionsRaster: basePath + 'PUBLIC_ASSETS/AUXILIARY_DATA/RASTERS/AGRICULTURE/col-clasificacion-regiones-5',
-  stablePixels:  basePath + 'LULC/COLLECTION3/CROSS_CUTTING/AGRICULTURE/STEP1_REGIONS/stable-samples/',
+  basePath:      basePath + 'LULC/COLECCION3/TRANSVERSALES/AGRICULTURA/STEP_02/',
+  regions:       basePath + 'DATOS_AUXILIARES/VECTORES/AGRICULTURA/Regiones_agri_2024_c6',
+  regionsRaster: basePath + 'DATOS_AUXILIARES/RASTERS/AGRICULTURA/col-clasificacion-regiones-5',
+  stablePixels:  basePath + 'LULC/COLECCION3/TRANSVERSALES/AGRICULTURA/STEP_02/muestras-estables/',
   referenceImage:'projects/mapbiomas-public/assets/amazon/lulc/collection6/mapbiomas_collection60_integration_v1',
 };
 

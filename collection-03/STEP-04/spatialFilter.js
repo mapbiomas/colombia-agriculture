@@ -10,7 +10,7 @@
  *                connection threshold are replaced with the focal mode.
  * @inputs        - Classification ImageCollection (clasificacion/)
  *                - Region vector (Regiones_agri_2024_c6)
- *                - Mosaic ImageCollections (paths.mosaics_col)
+ *                - Mosaic ImageCollections (mosaics_col)
  * @outputs       - Earth Engine Asset: spatially filtered classification image
  *                  saved to clasificacion-ft/
  * ==============================================================================

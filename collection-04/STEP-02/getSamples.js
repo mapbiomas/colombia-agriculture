@@ -7,11 +7,11 @@
  * @update        December 2026
  * @attribution   MapBiomas Colombia (Fundacion Gaia Amazonas)
  * @description   Generates stratified random samples for training the Random Forest
- *                classifier from the stable pixels of Step 1. Supports a list of
- *                reference years (dynamic sampling).
+ *                classifier from stable pixels accumulated from the integration
+ *                image (cantPixeleEstables). Supports a list of reference years
+ *                (dynamic sampling).
  * @inputs        - Region vector (agri_regiones)
  *                - Collection 3 integration image (integracion_agricultura)
- *                - Step 1 stable pixels (agri_pixeles_estables)
  * @outputs       - Earth Engine Asset: FeatureCollection of training samples
  *                  saved to agri_step_02
  * ==============================================================================
@@ -101,7 +101,7 @@ var palette = require(
  * ==============================================================================================
  */
 var regionsPath        = paths_directory.agri_regiones;
-var integracion_pastos = paths_directory.integracion_agricultura;
+var integracion_ref = paths_directory.integracion_agricultura;
 var outputs            = paths_directory.agri_step_02;
 
 var getRegion         = paths_functions.getRegion;
@@ -214,12 +214,12 @@ if (param.estable){
   
   print('Ejecutando modo estable acumulado');
 
-  integracion_pastos = ee.Image(integracion_pastos)
+  integracion_ref = ee.Image(integracion_ref)
     .selfMask()
     .clip(regions)
     .eq(param.transversal_id);
 
-  var acumulado = integracion_pastos
+  var acumulado = integracion_ref
     .reduce('sum')
     .selfMask();
     

@@ -16,7 +16,7 @@
  */
 
 var param = { 
-    'code_region': 30201,
+    'regionId': 30201,
     'country': 'COLOMBIA',
     'paso': 'CO', // CO: CLASIFICACION ORIGINAL,  CF: Clasificacion con filtros
     'version_input': 1,
@@ -39,7 +39,7 @@ if (param.paso == 'CO'){
 }
 
 var regionesclass = 'projects/mapbiomas-raisg/DATOS_AUXILIARES/VECTORES/COLOMBIA/Regiones_agri_2024_c6';
-var region = ee.FeatureCollection('projects/mapbiomas-raisg/DATOS_AUXILIARES/VECTORES/COLOMBIA/Regiones_agri_2024_c6').filterMetadata("id_regionc","equals",param.code_region);
+var region = ee.FeatureCollection('projects/mapbiomas-raisg/DATOS_AUXILIARES/VECTORES/COLOMBIA/Regiones_agri_2024_c6').filterMetadata("id_regionc","equals",param.regionId);
 
 
 
@@ -55,9 +55,9 @@ var years = [ 1985, 1986, 1987, 1988, 1989,1990,
 
 // var asset = "projects/mapbiomas-raisg/COLECCION2/P01_Mosaicos/mosaicos-c2";
 var asset = "projects/mapbiomas-raisg/MOSAICOS/mosaics-pathrow-2";
-var regionclas = ee.FeatureCollection(regionesclass).filterMetadata('id_regionC', 'equals', param.code_region);
+var regionclas = ee.FeatureCollection(regionesclass).filterMetadata('id_regionC', 'equals', param.regionId);
 var collection2 = ee.ImageCollection(asset)
-                //.filterMetadata('region_code', 'equals', param.code_region)
+                //.filterMetadata('region_code', 'equals', param.regionId)
                 .filter(ee.Filter.eq('country',pais.toUpperCase()))
                 
             
@@ -72,7 +72,7 @@ var collection2 = ee.ImageCollection(asset)
   };
 
 var assetsMosaics = [ assets.mosaics,assets.mosaics22 ];
-  var mosaicRegion = param.code_region.toString().slice(0, 3);
+  var mosaicRegion = param.regionId.toString().slice(0, 3);
 
 var mosaic = ee.ImageCollection(assetsMosaics[0]).filterMetadata('region_code', 'equals', Number(mosaicRegion));
              
@@ -86,12 +86,12 @@ var mosaic = ee.ImageCollection(assetsMosaics[0]).filterMetadata('region_code', 
 var collection 
 if (param.paso == 'CO'){
     collection = ee.ImageCollection(result)
-                .filterMetadata('code_region', 'equals', param.code_region)
+                .filterMetadata('code_region', 'equals', param.regionId)
                 .filterMetadata('version', 'equals', param.version_input)
 } else {
     collection = ee.ImageCollection(result)
                 .filter(ee.Filter.neq('descripcion', 'gapfill metadata'))
-                .filterMetadata('code_region', 'equals', param.code_region)
+                .filterMetadata('code_region', 'equals', param.regionId)
                 .filterMetadata('version', 'equals', param.version_input)
 }
  print(collection)
@@ -144,7 +144,7 @@ maps.push(ui.Map());
 var linker = ui.Map.Linker(maps);
 
 // Create a title.
-var title = ui.Label('Visualización de Mosaicos - Tv Agricultura - Región: '+param.code_region, {
+var title = ui.Label('Visualización de Mosaicos - Tv Agricultura - Región: '+param.regionId, {
     stretch: 'horizontal',
     textAlign: 'center',
     fontWeight: 'bold',

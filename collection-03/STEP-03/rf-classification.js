@@ -11,9 +11,9 @@
  *                additional samples, a modifiable time period and mask geometries.
  * @inputs        - Region vector (Regiones_agri_2024_c6)
  *                - Step 2 training samples
- *                - Mosaic ImageCollections (paths.mosaics_col)
+ *                - Mosaic ImageCollections (mosaics_col)
  * @outputs       - Earth Engine Asset: classified multiband image
- *                  saved to AGRICULTURE/clasificacion/
+ *                  saved to AGRICULTURA/clasificacion/
  *                - Drive export: classified image (optional)
  * ==============================================================================
  */
@@ -80,7 +80,6 @@ var param = {
     'blue_median',
     'nir_dry'
   ],
-  //AssetMaskRaster:'projects/mapbiomas-raisg/MUESTRAS/ECUADOR/COLECCION5/TRANSVERSALES/AGRICULTURA/mask_mos_agri_ecuador', // Ingresar la dirección del asset de la imagen Raster que se utilizará para enmascarar 
   AssetMaskRaster:'',
   // projects/mapbiomas-raisg/DATOS_AUXILIARES/RASTERS/COLOMBIA/CultivosConsolidados2022
   // projects/mapbiomas-raisg/DATOS_AUXILIARES/RASTERS/COLOMBIA/CultivosBuffer100

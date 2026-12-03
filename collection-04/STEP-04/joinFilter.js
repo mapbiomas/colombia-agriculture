@@ -21,7 +21,7 @@
 // ==============================================================================================
 
 var param = {
-  code_region: 30201,
+  regionId: 30201,
   pais: 'COLOMBIA',
   year_view: [1985, 2020, 2021, 2022, 2023], // Solo visualización  
   id_transversal: 18,
@@ -60,7 +60,7 @@ var getRegion = paths_functions.getRegion;
 var getMosaic = paths_functions.getMosaic;
 
 // Variables de Región
-var regionId = param.code_region;
+var regionId = param.regionId;
 var regions = getRegion(_regions, '', regionId);
 var regionsLayer = regions.vector;
 var regionsRaster = regions.rasterMask;
@@ -145,10 +145,10 @@ geoms_include.forEach(function(fea) {
 // 4. EXPORTACIÓN
 // ==============================================================================================
 
-var imageName = 'JOIN-' + transversales[id_transversal] + '-' + param.code_region + '-' + param.version_output;
+var imageName = 'JOIN-' + transversales[id_transversal] + '-' + param.regionId + '-' + param.version_output;
 
 collection_join = collection_join
-  .set('code_region', param.code_region)
+  .set('code_region', param.regionId)
   .set('pais', param.pais)
   .set('version', param.version_output)
   .set('descripcion', 'join')

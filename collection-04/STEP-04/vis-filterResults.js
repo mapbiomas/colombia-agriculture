@@ -18,7 +18,7 @@
   1. PARÁMETROS DE CONFIGURACIÓN
 ============================================================================ */
 var param = {
-  'id_region': 30222,
+  'regionId': 30222,
   'numColumns': 4,
   'country': 'COLOMBIA',
   'transversal_id':18,
@@ -54,7 +54,7 @@ var regiones_filtros        = paths_directory.agri_filtros_c1;
 var regiones_rf             = paths_directory.agri_class;
 var transversal_id          = param.transversal_id
 // Configuración de región y vector
-var regiones = getRegion(regions_path, '', param.id_region);
+var regiones = getRegion(regions_path, '', param.regionId);
 var vector   = regiones.vector;
 
 
@@ -63,12 +63,12 @@ var collection_check = ''
 if(param.paso == 'CO'){
 
   collection_check = ee.ImageCollection(regiones_rf)
-                                .filter(ee.Filter.eq('region',param.id_region))
+                                .filter(ee.Filter.eq('region',param.regionId))
                                 .mosaic()
                                 .eq(transversal_id).selfMask().multiply(transversal_id)
 }else{
   collection_check = ee.ImageCollection(regiones_filtros)
-                                .filter(ee.Filter.eq('code_region',param.id_region))
+                                .filter(ee.Filter.eq('code_region',param.regionId))
                                 .filter(ee.Filter.eq('version',param.version_input))
                                 .mosaic()
                                 .eq(transversal_id).selfMask().multiply(transversal_id)
@@ -130,7 +130,7 @@ var linker = ui.Map.Linker(maps);
 
 // Título Principal
 var title = ui.Label(
-  'Clasificación multitemporal - MapBiomas Colombia C4 - Región: ' + param.id_region,
+  'Clasificación multitemporal - MapBiomas Colombia C4 - Región: ' + param.regionId,
   {
     stretch: 'horizontal',
     textAlign: 'center',

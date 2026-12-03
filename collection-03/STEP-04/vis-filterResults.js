@@ -11,13 +11,13 @@
  * @inputs        - Classification ImageCollection (clasificacion/)
  *                - Filtered classification ImageCollection (clasificacion-ft/)
  *                - Region vector (Regiones_agri_2024_c6)
- *                - Mosaic ImageCollections (paths.mosaics_col)
+ *                - Mosaic ImageCollections (mosaics_col)
  * @outputs       - Earth Engine UI: interactive map
  * ==============================================================================
  */
 
 var param = {
-    'code_region': 30220,
+    'regionId': 30220,
     'country': 'COLOMBIA',
     'paso': 'CF', // CO: CLASIFICACION ORIGINAL,  CF: Clasificacion con filtros
     'version_input': '11',
@@ -45,7 +45,7 @@ var years = [ 1985, 1986, 1987, 1988, 1989,1990,
 var palette = require('users/raisgmb01/projects-mapbiomas:mapbiomas-colombia/collection-5/modules/Palettes.js').get('ColombiaCol1')
 
 
-var regionclas = ee.FeatureCollection(regionesclass).filterMetadata('id_regionc', 'equals', param.code_region);
+var regionclas = ee.FeatureCollection(regionesclass).filterMetadata('id_regionc', 'equals', param.regionId);
 
 
 
@@ -65,12 +65,12 @@ var mosaics = getMosaic(paths, mosaicCollections,regionclas)
 var collection 
 if (param.paso == 'CO'){
     collection = ee.ImageCollection(result)
-                .filterMetadata('region', 'equals', param.code_region)
+                .filterMetadata('region', 'equals', param.regionId)
                 .filterMetadata('version', 'equals', param.version_input)
 } else {
     collection = ee.ImageCollection(result)
                 .filter(ee.Filter.neq('descripcion', 'gapfill metadata'))
-                .filterMetadata('code_region', 'equals', param.code_region)
+                .filterMetadata('code_region', 'equals', param.regionId)
                 .filterMetadata('version', 'equals', param.version_input)
 }
 // print(collection)
@@ -120,7 +120,7 @@ maps.push(ui.Map());
 var linker = ui.Map.Linker(maps);
 
 // Create a title.
-var title = ui.Label('Clasificación Agricultura Collection 3 - Mapbiomas Colombia - '+param.code_region, {
+var title = ui.Label('Clasificación Agricultura Collection 3 - Mapbiomas Colombia - '+param.regionId, {
     stretch: 'horizontal',
     textAlign: 'center',
     fontWeight: 'bold',

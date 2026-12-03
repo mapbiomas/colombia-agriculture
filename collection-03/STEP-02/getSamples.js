@@ -10,11 +10,11 @@
  *                classifier from the Step 1 stable pixels and the class areas, using
  *                annual mosaic variables.
  * @inputs        - Region vector (Regiones_agri_2024_c6)
- *                - Step 1 stable pixels (stable-samples/)
+ *                - Step 1 stable pixels (muestras-estables/)
  *                - Step 2 class areas
  *                - Mosaic ImageCollections (mosaics-6, col-amazonia-pathrow)
  * @outputs       - Earth Engine Asset: FeatureCollection of training samples
- *                  saved to AGRICULTURE/SAMPLES/
+ *                  saved to AGRICULTURA/STEP_02/
  * ==============================================================================
  */
 
@@ -57,14 +57,14 @@ var param = {
  * -----------------------------------------------------------------------------------------
  */
 
-var basePath = 'projects/ee-mapbiomasdeveloper/assets/';
+var basePath = 'projects/mapbiomas-colombia/assets/';
 
 var assets = {
-  regions:         basePath + 'PUBLIC_ASSETS/AUXILIARY_DATA/VECTORS/AGRICULTURE/Regiones_agri_2024_c6',
-  regionesMosaicos:basePath + 'PUBLIC_ASSETS/AUXILIARY_DATA/VECTORS/regiones-mosaicos-2024-buffer-250',
-  stablePixels:    basePath + 'LULC/COLLECTION3/CROSS_CUTTING/AGRICULTURE/STEP1_REGIONS/stable-samples/',
-  classAreas:      basePath + 'LULC/COLLECTION3/CROSS_CUTTING/AGRICULTURE/STEP1_REGIONS/',
-  outputs:         basePath + 'LULC/COLLECTION3/CROSS_CUTTING/AGRICULTURE/SAMPLES/',
+  regions:         basePath + 'DATOS_AUXILIARES/VECTORES/AGRICULTURA/Regiones_agri_2024_c6',
+  regionesMosaicos:'projects/ee-mapbiomasdeveloper/assets/PUBLIC_ASSETS/AUXILIARY_DATA/VECTORS/regiones-mosaicos-2024-buffer-250',
+  stablePixels:    basePath + 'LULC/COLECCION3/TRANSVERSALES/AGRICULTURA/STEP_02/muestras-estables/',
+  classAreas:      basePath + 'LULC/COLECCION3/TRANSVERSALES/AGRICULTURA/STEP_02/',
+  outputs:         basePath + 'LULC/COLECCION3/TRANSVERSALES/AGRICULTURA/STEP_02/',
 };
 
 var palette = require('users/mapbiomas_caribe/public_repo_mbcolombia:mbcolombia-col3/modules/Palettes.js').get('ColombiaCol3');

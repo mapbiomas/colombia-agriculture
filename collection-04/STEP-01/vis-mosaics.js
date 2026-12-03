@@ -18,7 +18,7 @@
   1. PARÁMETROS DE CONFIGURACIÓN
 ============================================================================ */
 var param = {
-  'id_region': 30201,
+  'regionId': 30201,
   'numColumns': 4,
   'country': 'COLOMBIA',
   'paso': 'CO', // CO: CLASIFICACION ORIGINAL, CF: Clasificacion con filtros
@@ -53,7 +53,7 @@ var regiones_filtros        = paths_directory.agri_filtros_c1;
 var regiones_rf             = paths_directory.agri_class;
 
 // Configuración de región y vector
-var regiones = getRegion(regions_path, '', param.id_region);
+var regiones = getRegion(regions_path, '', param.regionId);
 var vector   = regiones.vector;
 
 // Carga y recorte de la clasificación
@@ -115,7 +115,7 @@ var linker = ui.Map.Linker(maps);
 
 // Título Principal
 var title = ui.Label(
-  'Clasificación multitemporal - MapBiomas Colombia C4 - Región: ' + param.id_region,
+  'Clasificación multitemporal - MapBiomas Colombia C4 - Región: ' + param.regionId,
   {
     stretch: 'horizontal',
     textAlign: 'center',

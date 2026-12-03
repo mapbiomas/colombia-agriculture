@@ -11,14 +11,14 @@
  * @inputs        - Classification ImageCollection (clasificacion/)
  *                - Region vector (Regiones_agri_2024_c6)
  *                - Previous collection integration image
- *                - Mosaic ImageCollections (paths.mosaics_col)
+ *                - Mosaic ImageCollections (mosaics_col)
  * @outputs       - Earth Engine Asset: joined classification image
  *                  saved to clasificacion-ft/
  * ==============================================================================
  */
 
 var param = {
-    code_region: 30220,
+    regionId: 30220,
     pais: 'COLOMBIA',
     year_view: [2019,2020,2021,2022,2023],  // Solo visualizacion  
     version_input: '1', //COLECCION 2
@@ -41,7 +41,7 @@ var assetcoleccion2= 'projects/mapbiomas-public/assets/amazon/lulc/collection6/m
 
 var basePath = 'projects/mapbiomas-colombia/assets/DATOS_AUXILIARES/'
 var regions_class = ee.FeatureCollection(basePath + 'VECTORES/AGRICULTURA/Regiones_agri_2024_c6')
-                      .filter( ee.Filter.eq('id_regionc', param.code_region) )
+                      .filter( ee.Filter.eq('id_regionc', param.regionId) )
 
 
 //// SE CARGAN LOS MOSAICOS 
@@ -54,7 +54,7 @@ var mosaicCollections = mosaicCollections[0]
                         .merge(mosaicCollections[3])
                         .filter(ee.Filter.eq('country','COLOMBIA'))
                        
-var mosaics = getMosaic(param.code_region)
+var mosaics = getMosaic(param.regionId)
 
 
 // var AssetRegionsRaster = 'projects/mapbiomas-raisg/DATOS_AUXILIARES/RASTERS/clasificacion-regiones-3';
@@ -65,8 +65,8 @@ var eePalettes = require('users/gena/packages:palettes');
 
 var regions = regions_class
 
-var mosaicRegion = param.code_region.toString().slice(0, 3);
-// var regionRaster = ee.Image(AssetRegionsRaster).eq(param.code_region).selfMask()
+var mosaicRegion = param.regionId.toString().slice(0, 3);
+// var regionRaster = ee.Image(AssetRegionsRaster).eq(param.regionId).selfMask()
 if (mosaicRegion=='211' || mosaicRegion=='205'){mosaicRegion='210'}
 var setVersion = function(item) { return item.set('version', 1) };
 var regionRaster = regions
@@ -85,7 +85,7 @@ collection1 = collection1.where(collection1.eq(18),18)
 
 
 var clasificacion3 = ee.ImageCollection(AssetAgricultureClass)
-                      .filter(ee.Filter.eq('region',param.code_region))
+                      .filter(ee.Filter.eq('region',param.regionId))
                       .filter(ee.Filter.eq('version',param.version_input))
                       // .filterMetadata('metodo', 'equals', 'Random forest')
                       .mosaic()
@@ -147,10 +147,10 @@ geoms_include.forEach(function(fea){
 /**
 * Export images to asset
 */
-var imageName = 'AGRICULTURA-'+param.pais + '-' + param.code_region + '-' + param.version_output;
+var imageName = 'AGRICULTURA-'+param.pais + '-' + param.regionId + '-' + param.version_output;
 
 colleccion3 = colleccion3
-                  .set('code_region', param.code_region)
+                  .set('code_region', param.regionId)
                   .set('pais', param.pais)
                   .set('version', param.version_output)
                   .set('descripcion', 'join')
