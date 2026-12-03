@@ -80,7 +80,6 @@ var param = {
     'blue_median',
     'nir_dry'
   ],
-  //AssetMaskRaster:'projects/mapbiomas-raisg/MUESTRAS/PERU/COLECCION5/TRANSVERSALES/AGRICULTURA/mask_mos_agri_peru', // Ingresar la dirección del asset de la imagen Raster que se utilizará para enmascarar
   //AssetMaskRaster:'projects/mapbiomas-raisg/MUESTRAS/ECUADOR/COLECCION5/TRANSVERSALES/AGRICULTURA/mask_mos_agri_ecuador', // Ingresar la dirección del asset de la imagen Raster que se utilizará para enmascarar 
   AssetMaskRaster:'',
   // projects/mapbiomas-raisg/DATOS_AUXILIARES/RASTERS/COLOMBIA/CultivosConsolidados2022
@@ -406,7 +405,7 @@ if ( param.MascaraAOI.length>0){
 } 
 
 // Exportar assets a GEE y Google Drive
-var basePath = assets.outputs, //'projects/mapbiomas-raisg/TRANSVERSALES/PERU/COLECCION5/AGRICULTURA/clasificacion/',
+var basePath = assets.outputs,
     filename = 'AGRICULTURA-'+regionId + '-' + param.pais + '-' + param.outputVersion,
     imageId = basePath + filename;
 
